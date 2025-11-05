@@ -1,0 +1,29 @@
+
+matrix:
+
+    mode: simulation
+    span: [2019-01-01, 2020-12-31]
+    codes: ../data/CODES.pkl
+    ini_cash: 10000000
+    fee_rate: 0
+    market:
+        stock:
+            data: ['*', stock_bar_1day] # 挂载的行情数据
+            account: detail # 账户类型为detail
+            matcher: daily  # 用daily是为了让订单必须成交
+
+
+strategy:
+    mystrategy:
+        class:
+            - strategy.py
+            - TestStra
+
+evaluator:
+    test_eval:
+        class:
+            - evaluator.py 
+            - TestEval
+
+
+

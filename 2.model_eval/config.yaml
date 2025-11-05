@@ -1,0 +1,18 @@
+matrix:
+
+    mode: signal
+    span: [2019-01-01, 2020-12-31]
+    codes: '../data/CODES.pkl'
+    save_signal: factor_table
+
+strategy:
+    model2signal:
+        class:
+            - strategy.py
+            - Model2Signal
+
+evaluator:
+    eval:
+        class:
+            - evaluator.py 
+            - Evaluator
